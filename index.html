@@ -12,11 +12,35 @@
     <!-- Enlaza el archivo de configuración para la instalación -->
     <link rel="manifest" href="manifest.json">
 
-<!-- Pinta la barra del navegador del mismo color que el theme_color del JSON -->
-<meta name="theme-color" content="#2563eb"> 
+    <!-- Pinta la barra del navegador del mismo color que el theme_color del JSON -->
+    <meta name="theme-color" content="#2563eb">
 
-<!-- Etiqueta especial para asegurar compatibilidad de iconos en dispositivos iOS (Apple) -->
-<link rel="apple-touch-icon" href="im192-192x192.png"> 
+    <!-- Etiqueta especial para asegurar compatibilidad de iconos en dispositivos iOS (Apple) -->
+    <link rel="apple-touch-icon" href="images/tulipan192.png">
+
+    <!-- Incluimos la librería idb ligera (versión 7+ basada en Promesas) -->
+    <script src="https://cdn.jsdelivr.net/npm/idb@7/build/umd.js"></script>
+
+    <!-- 2. Tu archivo de base de datos local -->
+    <script src="js/db.js"></script>
+    <!-- SDK de Firebase App (Obligatorio) -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+
+<!-- SDK de Cloud Firestore (Base de datos) -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<!-- Scripts de nuestra PWA -->
+<script src="https://cdn.jsdelivr.net/npm/idb@7/build/umd.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+
+
+
+
+
+
+
 </head>
 <body class="bg-gray-100 h-screen flex flex-col font-sans">
 
@@ -29,26 +53,43 @@
     </header>
 
     <!-- Área Principal de Contenido (Scrollable) -->
-    <main class="flex-1 overflow-y-auto p-4 pb-20" id="feed">
-        
-        <!-- Tarjeta de Publicación de Ejemplo -->
-        <article class="bg-white p-4 rounded-lg shadow mb-4">
-            <div class="flex items-center mb-3">
-                <div class="w-10 h-10 rounded-full bg-blue-300 flex items-center justify-center text-white font-bold mr-3">
-                    P
-                </div>
-                <div>
-                    <h2 class="font-bold text-gray-800">Profesor Web</h2>
-                    <p class="text-xs text-gray-500">Hace 2 minutos</p>
-                </div>
+    <main class="flex-1 overflow-y-auto p-4 pb-20">
+        <form id="form-post" class="hidden bg-white p-4 rounded-lg shadow mb-4">
+            <label for="input-nombre" class="block font-bold text-gray-800 mb-2">Tu nombre</label>
+            <input
+                id="input-nombre"
+                name="nombre"
+                type="text"
+                maxlength="50"
+                required
+                class="w-full border border-gray-300 rounded-lg p-3 mb-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="Escribe tu nombre"
+            >
+            <label for="input-contenido" class="block font-bold text-gray-800 mb-2">Nueva publicación</label>
+            <textarea
+                id="input-contenido"
+                name="contenido"
+                rows="3"
+                maxlength="1000"
+                required
+                class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="¿Qué quieres compartir?"
+            ></textarea>
+            <p id="form-error" class="hidden text-sm text-red-600 mt-2" role="alert"></p>
+            <div class="flex justify-end gap-2 mt-3">
+                <button id="btn-cancelar-post" type="button" class="px-4 py-2 text-gray-600 hover:text-gray-800">
+                    Cancelar
+                </button>
+                <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                    Publicar
+                </button>
             </div>
-            <p class="text-gray-700">¡Bienvenidos a nuestra red social de la clase! Pronto esta app funcionará 100% sin conexión. 🚀</p>
-        </article>
-
+        </form>
+        <section id="feed" aria-live="polite"></section>
     </main>
 
     <!-- Botón Flotante para nueva publicación (FAB) -->
-    <button class="fixed bottom-20 right-4 bg-blue-600 text-white w-14 h-14 rounded-full shadow-lg text-2xl flex items-center justify-center hover:bg-blue-700 transition">
+    <button id="btn-nuevo-post" type="button" aria-label="Crear publicación" class="fixed bottom-20 right-4 bg-blue-600 text-white w-14 h-14 rounded-full shadow-lg text-2xl flex items-center justify-center hover:bg-blue-700 transition">
         <i class="fa-solid fa-pen"></i>
     </button>
 
